@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelvin Wong — Senior Mobile Application Engineer (Android)</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ==========================================================================
+       UI LAYER STYLES — Clean web3.career Dark Directory Aesthetic
+       ========================================================================== */
+    :root {
+      --bg-canvas: #0f1115;
+      --bg-surface: #161920;
+      --bg-surface-hover: #1b1f28;
+      --bg-elevated: #1e232e;
+      --border-subtle: #262b36;
+      --border-strong: #343b4a;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-emerald: #00e599;
+      --accent-emerald-bg: rgba(0, 229, 153, 0.1);
+      --accent-emerald-border: rgba(0, 229, 153, 0.28);
+      --accent-indigo: #6366f1;
+      --accent-indigo-light: #818cf8;
+      --accent-indigo-bg: rgba(99, 102, 241, 0.12);
+      --accent-indigo-border: rgba(99, 102, 241, 0.3);
+      --pad-x: 22px;
+      --radius-card: 10px;
+      --radius-pill: 6px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .page-container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 18px 48px;
+    }
+
+    /* ==========================================================================
+       REFINED WEB3.CAREER DIRECTORY SECTION HEADERS
+       Clean typographic header with bottom divider, glowing dot & right badge
+       ========================================================================== */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 30px;
+      margin-bottom: 12px;
+      padding: 0 2px 9px 2px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .section-indicator {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-emerald);
+      box-shadow: 0 0 8px rgba(0, 229, 153, 0.5);
+      flex-shrink: 0;
+    }
+
+    .section-indicator.indigo {
+      background-color: var(--accent-indigo);
+      box-shadow: 0 0 8px rgba(99, 102, 241, 0.55);
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .section-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ==========================================================================
+       CANDIDATE HERO CARD
+       ========================================================================== */
+    .profile-card {
+      background: linear-gradient(180deg, #191d26 0%, #161920 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 22px var(--pad-x);
+    }
+
+    .profile-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .profile-name {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.18;
+    }
+
+    .profile-role {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent-emerald);
+      margin-top: 4px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-emerald);
+      background-color: var(--accent-emerald-bg);
+      border: 1px solid var(--accent-emerald-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-emerald);
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-label {
+      color: var(--text-muted);
+    }
+
+    .contact-item a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent-emerald);
+    }
+
+    /* ==========================================================================
+       SUMMARY BLOCK
+       ========================================================================== */
+    .summary-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 16px var(--pad-x);
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       WORK EXPERIENCE CARDS (Clean Hierarchy — No @ Prefix, No Monogram Avatar)
+       ========================================================================== */
+    .experience-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .role-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 18px var(--pad-x);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .role-card:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .role-title-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 12px;
+    }
+
+    .role-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .role-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .company-subline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      margin-top: 5px;
+    }
+
+    .company-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-emerald);
+    }
+
+    .meta-separator {
+      color: var(--text-muted);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .role-meta-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .role-org-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .role-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(38, 43, 54, 0.75);
+    }
+
+    .role-highlights {
+      padding-left: 18px;
+      list-style-type: disc;
+      list-style-position: outside;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .role-highlights li {
+      color: var(--text-secondary);
+      padding-left: 4px;
+    }
+
+    .role-highlights li::marker {
+      color: var(--text-muted);
+    }
+
+    .role-highlights strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .tag-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent-emerald);
+      background-color: var(--accent-emerald-bg);
+      border: 1px solid var(--accent-emerald-border);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ==========================================================================
+       CORE TECHNICAL SKILLS TABLE
+       ========================================================================== */
+    .table-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px var(--pad-x);
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    thead th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background-color: var(--bg-elevated);
+    }
+
+    tbody th {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      width: 32%;
+    }
+
+    td {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .skill-chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--text-primary);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ==========================================================================
+       EDUCATION & LANGUAGES
+       ========================================================================== */
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .edu-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 14px var(--pad-x);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .edu-school {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .edu-degree {
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    .edu-years {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent-indigo-light);
+      background-color: var(--accent-indigo-bg);
+      border: 1px solid var(--accent-indigo-border);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .lang-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 14px var(--pad-x);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .lang-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .lang-badge span {
+      color: var(--accent-emerald);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .status-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding: 0 2px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE ADJUSTMENTS
+       ========================================================================== */
+    @media (max-width: 640px) {
+      :root {
+        --pad-x: 16px;
+      }
+
+      .page-container {
+        padding: 20px 12px 36px;
+      }
+
+      .profile-name {
+        font-size: 22px;
+      }
+
+      tbody th {
+        width: 38%;
+      }
+    }
+
+    /* ==========================================================================
+       INK-FRIENDLY PRINT STYLESHEET
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+
+      :root {
+        --bg-canvas: #ffffff;
+        --bg-surface: #ffffff;
+        --bg-surface-hover: #ffffff;
+        --bg-elevated: #f8fafc;
+        --border-subtle: #cbd5e1;
+        --border-strong: #94a3b8;
+        --text-primary: #0f172a;
+        --text-secondary: #1e293b;
+        --text-muted: #475569;
+        --accent-emerald: #047857;
+        --accent-emerald-bg: #ecfdf5;
+        --accent-emerald-border: #a7f3d0;
+        --accent-indigo: #4338ca;
+        --accent-indigo-light: #4338ca;
+        --accent-indigo-bg: #eef2ff;
+        --accent-indigo-border: #c7d2fe;
+      }
+
+      body {
+        font-size: 10pt;
+        line-height: 1.45;
+      }
+
+      .page-container {
+        padding: 0;
+        max-width: 100%;
+      }
+
+      .profile-card {
+        background: #ffffff;
+      }
+
+      .section-indicator {
+        box-shadow: none;
+      }
+
+      .role-card,
+      .edu-card,
+      .table-card,
+      .summary-card,
+      .profile-card,
+      .lang-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Main Resume Container (Clean Directory View — No Toolbar) -->
+  <main class="page-container" id="resume-app">
+    <p class="status-note" id="load-status">Loading resume data...</p>
+  </main>
+
+  <!-- ==========================================================================
+       DATA LAYER (RESUME_DATA JSON payload + external ./resume.json support)
+       ========================================================================== -->
+  <script>
+    const RESUME_DATA = {
+      profile: {
+        name: "Kelvin Wong",
+        title: "Senior Mobile Application Engineer (Android)",
+        badge: "7+ Yrs • Web3 & FinTech",
+        location: "Hong Kong SAR",
+        email: "whyin1996@gmail.com",
+        phone: "+85263777643",
+        linkedin: "https://www.linkedin.com/in/kelvin-wong-855a6a133/"
+      },
+      selfIntroduction:
+        "Senior Android Developer with 7+ years of experience building secure, high-performance mobile applications in the Web3 and FinTech sectors. Proven track record at OKX leading the architecture and delivery of mission-critical features, including in-house instant messaging (IM), real-time video calling, seamless on-chain crypto payments within chat. Deep expertise in media streaming (M3U8/ExoPlayer) alongside strict regulatory compliance, including KYC workflows and GDPR data protection standards.",
+      workExperience: [
+        {
+          title: "Mobile App Developer (Contract)",
+          company: "Allegis Group",
+          period: "April 2026 - Present",
+          location: "Hong Kong SAR",
+          workMode: "Hybrid",
+          reporting: null,
+          scale: null,
+          highlights: [
+            {
+              label: "HSBC PayMe RedCoin",
+              detail:
+                "Contributed to the launch of HSBC RedCoin (RCHKD) on PayMe, collaborating within a 17-person team under a Tech Lead inside HSBC's 200,000+ global organization. Developed the Buy/Sell stablecoin page enabling users to convert 1:1 between HKD and RedCoin in-app for everyday transfers and merchant payments."
+            }
+          ],
+          skills: ["Mobile Application Development", "Android Development"]
+        },
+        {
+          title: "Senior Software Engineer (Full-time)",
+          company: "Lalamove",
+          period: "June 2025 - April 2026",
+          location: "Hong Kong SAR",
+          workMode: "On-site",
+          reporting: "Reported to Principal Engineer",
+          scale: "Company Size: 4,000+ | Team Size: 16",
+          highlights: [
+            {
+              label: "Kotlin Multiplatform Migration",
+              detail:
+                "Migrated existing application features using Kotlin Multiplatform (KMP) to centralize shared business logic across both Android and iOS platforms."
+            },
+            {
+              label: "RTL Localization Support",
+              detail:
+                "Migrated the application UI and layout architecture to support Right-to-Left (RTL) layouts for Arabic markets."
+            },
+            {
+              label: "Business Launch with GDPR",
+              detail:
+                "Implemented Consent Management using OneTrust, configuring App SDK initialization to dynamically depend on user-granted consent."
+            }
+          ],
+          skills: ["Android", "Kotlin", "Kotlin Multiplatform (KMP)"]
+        },
+        {
+          title: "Senior Software Engineer & Engineer II (Full-time)",
+          company: "OKX",
+          period: "January 2022 - May 2025",
+          location: null,
+          workMode: "On-site",
+          reporting: "Reported to Engineering Director",
+          scale: "Company Size: 5,000+ | Team Size: 50",
+          highlights: [
+            {
+              label: "OKX In-House Instant Messaging (IM) Ecosystem (0 to 1)",
+              detail:
+                "Led the development of OKX's native instant messaging platform from initial concept to full production, merging real-time social communication with Web3 financial utility and automated customer support."
+            },
+            {
+              label: "In-Chat Crypto Payments",
+              detail:
+                "Integrated native OKX On-Chain Pay and OKX P2P Pay capabilities, enabling users to execute secure transfers directly within chat threads."
+            },
+            {
+              label: "Core Messaging & Sync",
+              detail:
+                "Architected private and group messaging powered by RongCloud, featuring resilient offline message synchronization for uninterrupted cross-device delivery."
+            },
+            {
+              label: "OKX (IM) With Real-Time Media",
+              detail:
+                "Implemented real-time audio and video calling modules to support direct user communication."
+            },
+            {
+              label: "OKX (IM) With Omnichannel Support Automation",
+              detail:
+                "Integrated automated chatbot pipelines connecting Ada, Xbot, and Intercom to handle high-volume customer support seamlessly within the app."
+            },
+            {
+              label: "OKX Project Modularization",
+              detail:
+                "Contributed to OKX to modularize the whole app with the API/Implementation modularization pattern."
+            },
+            {
+              label: "OKX KYC",
+              detail:
+                "Contributed to KYC flow development making use of Au10tix & Jumio."
+            }
+          ],
+          skills: ["Clean Architecture", "Model-View-ViewModel (MVVM)"]
+        },
+        {
+          title: "Android Developer (Full-time)",
+          company: "Crypto.com",
+          period: "October 2021 - December 2021",
+          location: null,
+          workMode: "On-site",
+          reporting: null,
+          scale: null,
+          highlights: [
+            {
+              label: "Crypto.com App",
+              detail:
+                "Performed regular application maintenance and stability improvements."
+            }
+          ],
+          skills: []
+        },
+        {
+          title: "Senior Mobile Application Developer (Full-time)",
+          company: "Neoderm (紐頓醫學美容)",
+          period: "June 2021 - October 2021",
+          location: null,
+          workMode: "On-site",
+          reporting: null,
+          scale: null,
+          highlights: [
+            {
+              label: "Gratus by Neoderm",
+              detail:
+                "Performed regular application maintenance and feature support."
+            }
+          ],
+          skills: []
+        },
+        {
+          title: "Android Developer (Full-time)",
+          company: "Green Tomato",
+          period: "March 2020 - May 2021",
+          location: null,
+          workMode: "On-site",
+          reporting: "Reported to System Analyst",
+          scale: "Company Size: 400+ | Team Size: 10",
+          highlights: [
+            {
+              label: "Hang Seng Invest Express",
+              detail:
+                "Maintained financial graph rendering and performed regular application maintenance. Built an in-app network call inspector to streamline debugging and enhance the QA testing process. Migrated legacy asynchronous workflows from nested network callbacks to Java Future. Built the architectural foundation to map error pages cleanly using the Strategy design pattern."
+            }
+          ],
+          skills: ["Model-View-ViewModel (MVVM)", "Android", "Java"]
+        },
+        {
+          title: "Android Developer (Freelance)",
+          company: "Hong Kong Sheng Kung Hui Welfare Council Limited (香港聖公會福利協會有限公司)",
+          period: "April 2021",
+          location: "Hong Kong SAR",
+          workMode: "Remote",
+          reporting: null,
+          scale: null,
+          highlights: [
+            {
+              label: "ecHome (家居照顧)",
+              detail:
+                "Created an Android application supporting out-of-home field use by co-workers providing community home care services (hk.org.skhwc.icpmshc)."
+            }
+          ],
+          skills: ["Kotlin", "Android"]
+        },
+        {
+          title: "Flutter Developer (Freelance)",
+          company: "WashDuck",
+          period: "September 2019 - April 2020",
+          location: "Hong Kong SAR",
+          workMode: "Remote",
+          reporting: null,
+          scale: null,
+          highlights: [
+            {
+              label: "WashDuck (好洗得)",
+              detail:
+                "Created a cross-platform mobile application enabling customers to place and manage laundry orders with WashDuck (com.vibe.washduck.client)."
+            }
+          ],
+          skills: ["Flutter", "Dart"]
+        },
+        {
+          title: "Android Developer (Full-time)",
+          company: "PCCW Media Limited",
+          period: "August 2018 - March 2020",
+          location: null,
+          workMode: null,
+          reporting: "Reported to System Analyst",
+          scale: "Company Size: 1,000+ | Team Size: 8",
+          highlights: [
+            {
+              label: "MOOV HK",
+              detail:
+                "Implemented Music & Video (MV) adaptive streaming via m3u8 using ExoPlayer. Added Google Chromecast support for seamless song and music video playback across external displays. Implemented Android Dynamic Shortcuts for quick song and MV playback, alongside offline song downloads, favorite song management, and ongoing application maintenance."
+            }
+          ],
+          skills: ["Model-View-ViewModel (MVVM)", "ExoPlayer"]
+        },
+        {
+          title: "Programmer (Freelance)",
+          company: "Shenzhen Solebe Electronics Co., LTD.",
+          period: "August 2019",
+          location: "Hong Kong SAR",
+          workMode: "Remote",
+          reporting: null,
+          scale: null,
+          highlights: [
+            {
+              label: "Solebe",
+              detail:
+                "Created an Android application supporting smart lock control via Bluetooth Low Energy (BLE)."
+            }
+          ],
+          skills: ["Kotlin", "Android", "Bluetooth Low Energy (BLE)"]
+        }
+      ],
+      coreTechnicalSkills: [
+        {
+          category: "Languages & Cross-Platform",
+          technologies: "Kotlin, Java, Dart, Kotlin Multiplatform (KMP), Flutter"
+        },
+        {
+          category: "Android & Architecture",
+          technologies: "Android SDK, MVVM, Clean Architecture, Strategy Pattern, Java Future, RTL Localization"
+        },
+        {
+          category: "Media, Connectivity & SDKs",
+          technologies: "ExoPlayer (m3u8 Streaming), Chromecast, Bluetooth Low Energy (BLE), RongCloud IM, OneTrust GDPR"
+        }
+      ],
+      education: [
+        {
+          institution: "Hong Kong Baptist University",
+          degree: "Bachelor of Science (Honours) in Computer Science (Second Class Division Two)",
+          period: "2016 - 2018"
+        },
+        {
+          institution: "IVE",
+          degree: "Higher Diploma in Mobile Application Development",
+          period: "2014 - 2016"
+        }
+      ],
+      languages: [
+        { language: "Cantonese", proficiency: "Native" },
+        { language: "English", proficiency: "Fluent" },
+        { language: "Mandarin", proficiency: "Fluent" }
+      ]
+    };
+
+    /* ==========================================================================
+       UI LAYER RENDERER
+       ========================================================================== */
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildSectionHeader(title, metaText, accentColor = 'emerald') {
+      const indicatorClass = accentColor === 'indigo' ? 'section-indicator indigo' : 'section-indicator';
+      return `
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="${indicatorClass}" aria-hidden="true"></span>
+            <h2 class="section-title">${escapeHtml(title)}</h2>
+          </div>
+          ${metaText ? `<span class="section-meta">${escapeHtml(metaText)}</span>` : ''}
+        </div>
+      `;
+    }
+
+    function renderResume(data) {
+      const app = document.getElementById('resume-app');
+      const { profile, selfIntroduction, workExperience, coreTechnicalSkills, education, languages } = data;
+
+      const experienceHtml = (workExperience || []).map((job) => {
+        const envPills = [job.location, job.workMode]
+          .filter(Boolean)
+          .map((item) => `<span class="role-meta-pill">${escapeHtml(item)}</span>`)
+          .join('');
+        const orgMetaParts = [job.reporting, job.scale].filter(Boolean);
+
+        const highlightsHtml = (job.highlights || []).map((item) => {
+          const titlePart = item.label ? `<strong>${escapeHtml(item.label)}:</strong> ` : '';
+          return `<li>${titlePart}${escapeHtml(item.detail)}</li>`;
+        }).join('');
+
+        const skillsHtml = (job.skills || []).map((skill) => (
+          `<span class="tag-pill">${escapeHtml(skill)}</span>`
+        )).join('');
+
+        return `
+          <article class="role-card">
+            <div class="role-title-bar">
+              <h3 class="role-title">${escapeHtml(job.title)}</h3>
+              <span class="role-period">${escapeHtml(job.period)}</span>
+            </div>
+            <div class="company-subline">
+              <span class="company-name">${escapeHtml(job.company)}</span>
+              ${envPills ? `<span class="meta-separator" aria-hidden="true">•</span>${envPills}` : ''}
+            </div>
+            ${orgMetaParts.length ? `<div class="role-org-meta">${escapeHtml(orgMetaParts.join(' • '))}</div>` : ''}
+            ${(highlightsHtml || skillsHtml) ? `
+              <div class="role-body">
+                ${highlightsHtml ? `<ul class="role-highlights">${highlightsHtml}</ul>` : ''}
+                ${skillsHtml ? `<div class="tag-list">${skillsHtml}</div>` : ''}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      const skillsRowsHtml = (coreTechnicalSkills || []).map((row) => {
+        const chipsHtml = String(row.technologies || '')
+          .split(',')
+          .map((item) => item.trim())
+          .filter(Boolean)
+          .map((tech) => `<span class="skill-chip">${escapeHtml(tech)}</span>`)
+          .join('');
+
+        return `
+          <tr>
+            <th scope="row">${escapeHtml(row.category)}</th>
+            <td><div class="skill-chip-group">${chipsHtml}</div></td>
+          </tr>
+        `;
+      }).join('');
+
+      const educationHtml = (education || []).map((item) => `
+        <div class="edu-card">
+          <div>
+            <div class="edu-school">${escapeHtml(item.institution)}</div>
+            <div class="edu-degree">${escapeHtml(item.degree)}</div>
+          </div>
+          <span class="edu-years">${escapeHtml(item.period)}</span>
+        </div>
+      `).join('');
+
+      const languagesHtml = (languages || []).map((lang) => `
+        <div class="lang-badge">
+          ${escapeHtml(lang.language)}<span>${escapeHtml(lang.proficiency)}</span>
+        </div>
+      `).join('');
+
+      app.innerHTML = `
+        <header class="profile-card">
+          <div class="profile-top">
+            <div>
+              <h1 class="profile-name">${escapeHtml(profile.name)}</h1>
+              <div class="profile-role">${escapeHtml(profile.title)}</div>
+            </div>
+            ${profile.badge ? `<span class="status-pill"><span class="status-dot"></span>${escapeHtml(profile.badge)}</span>` : ''}
+          </div>
+          <div class="contact-row">
+            <span class="contact-item"><span class="contact-label">LOC:</span>${escapeHtml(profile.location)}</span>
+            <span class="contact-item">
+              <span class="contact-label">EMAIL:</span><a href="mailto:${escapeHtml(profile.email)}">${escapeHtml(profile.email)}</a>
+            </span>
+            <span class="contact-item">
+              <span class="contact-label">TEL:</span><a href="tel:${escapeHtml(profile.phone)}">${escapeHtml(profile.phone)}</a>
+            </span>
+            <span class="contact-item">
+              <span class="contact-label">LINKEDIN:</span><a href="${escapeHtml(profile.linkedin)}" target="_blank" rel="noopener noreferrer">${escapeHtml(profile.linkedin)}</a>
+            </span>
+          </div>
+        </header>
+
+        ${buildSectionHeader('Self Introduction', 'Profile Summary', 'indigo')}
+        <section class="summary-card">
+          <p>${escapeHtml(selfIntroduction)}</p>
+        </section>
+
+        ${buildSectionHeader('Work Experience', `${(workExperience || []).length} Roles`, 'emerald')}
+        <section class="experience-list">
+          ${experienceHtml}
+        </section>
+
+        ${buildSectionHeader('Core Technical Skills', `${(coreTechnicalSkills || []).length} Domains`, 'indigo')}
+        <section class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Technologies &amp; Practices</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${skillsRowsHtml}
+            </tbody>
+          </table>
+        </section>
+
+        ${buildSectionHeader('Education', 'Academic Credentials', 'emerald')}
+        <section class="edu-list">
+          ${educationHtml}
+        </section>
+
+        ${buildSectionHeader('Languages', `${(languages || []).length} Languages`, 'indigo')}
+        <section class="lang-card">
+          ${languagesHtml}
+        </section>
+      `;
+    }
+
+    async function initResume() {
+      try {
+        const res = await fetch('./resume.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const externalData = await res.json();
+        renderResume(externalData);
+      } catch (_err) {
+        try {
+          renderResume(RESUME_DATA);
+        } catch (fallbackErr) {
+          const statusEl = document.getElementById('load-status');
+          if (statusEl) {
+            statusEl.textContent = `Unable to render resume data (${fallbackErr.message}).`;
+          }
+        }
+      }
+    }
+
+    initResume();
+  </script>
+</body>
+</html>
